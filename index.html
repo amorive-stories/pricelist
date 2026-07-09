@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amorive Stories - Pricelist</title>
+    <!-- Import Syne Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cokelat-tua: #b0936e;
+            --sand-beige: #d7c0ab;
+            --ivory: #f8f2eb;
+            --sage: #acb49f;
+            --blush: #eecdc3;
+            --gold: #d1af87;
+            --charcoal: #403a32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--ivory);
+            color: var(--charcoal);
+            font-family: 'Perpetua', 'Georgia', serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography Helper Classes */
+        .font-serif {
+            font-family: 'Perpetua', 'Georgia', serif;
+        }
+        
+        .font-sans {
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* Header / Hero Section */
+        header {
+            text-align: center;
+            padding: 80px 20px 40px 20px;
+            background-color: var(--ivory);
+        }
+
+        .brand-logo {
+            font-family: 'Perpetua', 'Georgia', serif;
+            font-size: 3rem;
+            font-weight: normal;
+            letter-spacing: 4px;
+            color: var(--charcoal);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .brand-subtitle {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 6px;
+            color: var(--cokelat-tua);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        /* Navigation / Filter Tabs */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+            padding: 0 10px;
+        }
+
+        .nav-btn {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 10px 24px;
+            border: 1px solid var(--sand-beige);
+            background: transparent;
+            color: var(--charcoal);
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background-color: var(--cokelat-tua);
+            color: var(--ivory);
+            border-color: var(--cokelat-tua);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 100px 20px;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            font-family: 'Perpetua', 'Georgia', serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--charcoal);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--gold);
+            margin: 12px auto 0 auto;
+        }
+
+        /* Pricelist Grid Layout */
+        .pricelist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1max));
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 80px;
+        }
+
+        @media (min-width: 768px) {
+            .pricelist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .pricelist-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Price Card Styling */
+        .price-card {
+            background-color: #ffffff;
+            border: 1px solid rgba(215, 192, 171, 0.4); /* subtle sand-beige border */
+            border-radius: 8px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(64, 58, 50, 0.05);
+        }
+
+        /* Highlight feature for popular package */
+        .price-card.featured {
+            border: 1px solid var(--gold);
+            background-color: var(--ivory);
+        }
+
+        .price-card.featured .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--sage);
+            color: #ffffff;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 3px;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--ivory);
+            padding-bottom: 20px;
+        }
+
+        .price-card.featured .card-header {
+            border-bottom: 1px solid var(--sand-beige);
+        }
+
+        .package-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--charcoal);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .package-price {
+            font-family: 'Perpetua', 'Georgia', serif;
+            font-size: 1.85rem;
+            color: var(--cokelat-tua);
+            font-weight: bold;
+        }
+
+        .package-price span {
+            font-size: 1rem;
+            font-weight: normal;
+            color: var(--charcoal);
+            opacity: 0.7;
+        }
+
+        /* Inclusions / Features List */
+        .package-features {
+            list-style: none;
+            margin-bottom: 35px;
+        }
+
+        .package-features li {
+            font-family: 'Perpetua', 'Georgia', serif;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            color: var(--charcoal);
+        }
+
+        .package-features li::before {
+            content: "•";
+            color: var(--gold);
+            font-weight: bold;
+            display: inline-block; 
+            width: 20px;
+            margin-left: 5px;
+        }
+
+        /* Action Buttons */
+        .cta-btn {
+            display: block;
+            text-align: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 14px;
+            background-color: var(--charcoal);
+            color: var(--ivory);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--cokelat-tua);
+        }
+
+        .price-card.featured .cta-btn {
+            background-color: var(--gold);
+            color: var(--charcoal);
+        }
+
+        .price-card.featured .cta-btn:hover {
+            background-color: var(--charcoal);
+            color: var(--ivory);
+        }
+
+        /* Footer / Terms Section */
+        .terms-section {
+            background-color: var(--sand-beige);
+            padding: 50px 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+            color: var(--charcoal);
+        }
+
+        .terms-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--charcoal);
+        }
+
+        .terms-list {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+
+        .terms-list li {
+            font-family: 'Perpetua', 'Georgia', serif;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: var(--charcoal);
+            opacity: 0.8;
+        }
+
+        /* Background Accent Box for Layout Variety */
+        .blush-accent-box {
+            background-color: var(--blush);
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 60px;
+            border: 1px solid rgba(64, 58, 50, 0.05);
+        }
+
+        .blush-accent-box h3 {
+            font-family: 'Perpetua', 'Georgia', serif;
+            font-size: 1.75rem;
+            margin-bottom: 10px;
+        }
+
+        .blush-accent-box p {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--cokelat-tua);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1 class="brand-logo">Amorive Stories</h1>
+        <p class="brand-subtitle">Official Pricelist 2026</p>
+        
+        <!-- Category Navigation Inspired by goodchoice.id layout -->
+        <div class="category-nav">
+            <button class="nav-btn active">Pre-Wedding</button>
+            <button class="nav-btn">Wedding Day</button>
+            <button class="nav-btn">Engagement</button>
+            <button class="nav-btn">Family & Portrait</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container">
+        
+        <!-- Section Intro Callout Box (Blush Accent) -->
+        <div class="blush-accent-box">
+            <h3>"Every love story is beautiful, but yours is our favorite."</h3>
+            <p>Sesi Foto Eksklusif Bersama Amorive Stories</p>
+        </div>
+
+        <h2 class="section-title">Pre-Wedding Packages</h2>
+
+        <!-- Pricelist Grid -->
+        <div class="pricelist-grid">
+            
+            <!-- Card 1: Bronze/Standard -->
+            <div class="price-card">
+                <div class="card-header">
+                    <h3 class="package-name">Essential Story</h3>
+                    <div class="package-price">IDR 5.500<span>.000</span></div>
+                </div>
+                <ul class="package-features">
+                    <li>Sesi Foto 4 Jam (1 Lokasi)</li>
+                    <li>1 Fotografer Profesional</li>
+                    <li>20 Foto Pilihan Terbaik (Edited)</li>
+                    <li>Semua File Mentah (Raw Files via Link)</li>
+                    <li>1 Cetak Cetak Kanvas 40x60cm</li>
+                </ul>
+                <a href="https://wa.me/628123456789" class="cta-btn" target="_blank">Book Via WhatsApp</a>
+            </div>
+
+            <!-- Card 2: Featured/Popular -->
+            <div class="price-card featured">
+                <div class="badge">Most Popular</div>
+                <div class="card-header">
+                    <h3 class="package-name">Signature Story</h3>
+                    <div class="package-price">IDR 8.500<span>.000</span></div>
+                </div>
+                <ul class="package-features">
+                    <li>Sesi Foto Full Day (Hingga 2 Lokasi)</li>
+                    <li>2 Fotografer Profesional</li>
+                    <li>50 Foto Pilihan Terbaik (Edited)</li>
+                    <li>Exclusive Wooden Box & USB Flashdisk</li>
+                    <li>2 Cetak Kanvas 40x60cm + Bingkai</li>
+                    <li>Termasuk Makeup Artist (MUA) untuk Pengantin</li>
+                </ul>
+                <a href="https://wa.me/628123456789" class="cta-btn" target="_blank">Book Via WhatsApp</a>
+            </div>
+
+            <!-- Card 3: Premium -->
+            <div class="price-card">
+                <div class="card-header">
+                    <h3 class="package-name">The Premium Tale</h3>
+                    <div class="package-price">IDR 12.500<span>.000</span></div>
+                </div>
+                <ul class="package-features">
+                    <li>Sesi Foto 2 Hari (Bebas Pilih Lokasi Luar Kota)</li>
+                    <li>Tim Fotografer & Videografer Senior</li>
+                    <li>80 Foto Pilihan Terbaik (Edited)</li>
+                    <li>Premium Hardcover Album (30 Halaman)</li>
+                    <li>Video Teaser Cinematic (1 Menit)</li>
+                    <li>Akomodasi Tim Sudah Termasuk*</li>
+                </ul>
+                <a href="https://wa.me/628123456789" class="cta-btn" target="_blank">Book Via WhatsApp</a>
+            </div>
+
+        </div>
+
+        <!-- Terms and Conditions Section -->
+        <div class="terms-section">
+            <h3 class="terms-title">Syarat & Ketentuan (T&C)</h3>
+            <ol class="terms-list">
+                <li>Booking fee minimal sebesar 30% untuk mengamankan tanggal pilihan Anda.</li>
+                <li>Pelunasan wajib dilakukan maksimal H-7 sebelum jadwal sesi foto dimulai.</li>
+                <li>Biaya di atas belum termasuk tiket masuk lokasi wisata atau sewa studio (kecuali paket Premium).</li>
+                <li>Pembatalan atau reschedule tanggal harap diinfokan paling lambat 14 hari sebelumnya.</li>
+            </ol>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Amorive Stories. All Rights Reserved. Elegant Aesthetics by Your Storytellers.</p>
+    </footer>
+
+</body>
+</html>
