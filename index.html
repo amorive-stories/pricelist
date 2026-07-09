@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricelist - Amorive Stories</title>
+    <!-- Import Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         /* === COLOR PALETTE & FONTS === */
@@ -94,27 +95,31 @@
             transform: scale(1.05);
         }
 
-        /* === FLOATING MUSIC BUTTON === */
+        /* === FLOATING MUSIC BUTTON (ICON ONLY) === */
         .music-toggle {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 25px;
+            right: 25px;
             background-color: var(--sage);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-family: var(--font-heading);
-            font-size: 0.9rem;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             z-index: 1000;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            transition: background-color 0.3s;
-            display: none; /* Disembunyikan sampai cover dibuka */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.2s;
+            display: none; 
         }
         
         .music-toggle:hover {
             background-color: var(--charcoal);
+            transform: scale(1.1);
         }
 
         /* === MAIN CONTENT === */
@@ -132,7 +137,7 @@
         .container {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 50px 20px 100px 20px; /* Padding bawah dilebihkan untuk tombol musik */
+            padding: 50px 20px 100px 20px; 
         }
 
         /* === ANIMASI SCROLL === */
@@ -162,7 +167,7 @@
             background-color: #ffffff;
             border: 1px solid var(--sand-beige);
             border-radius: 12px;
-            padding: 35px 25px;
+            padding: 35px 20px;
             text-align: center;
             box-shadow: 0 10px 30px rgba(64, 58, 50, 0.05);
             position: relative;
@@ -195,33 +200,35 @@
         }
 
         .package-name {
-            font-size: 1.6rem;
+            font-size: 2.2rem; 
             color: var(--charcoal);
             margin-bottom: 5px;
+            font-weight: 700;
         }
         
         .pkg-tier {
             display: block;
-            font-size: 1rem;
+            font-size: 1.3rem; 
             color: var(--sage);
             margin-bottom: 15px;
-            font-weight: 500;
+            font-weight: 600;
+            font-family: var(--font-heading);
         }
 
         .price-strike {
-            font-size: 1.45rem; 
+            font-size: 1.1rem; 
             color: #d88a77; 
             text-decoration: line-through;
-            margin-bottom: 5px;
+            margin-bottom: 2px;
             font-weight: 600;
         }
 
         .price {
             font-family: var(--font-heading);
-            font-size: 2.3rem;
+            font-size: 1.8rem; 
             color: var(--cokelat-tua);
             font-weight: 700;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .desc {
@@ -229,7 +236,7 @@
             color: #555;
         }
 
-        /* === FEATURES TABLE (COMPACT & STICKY) === */
+        /* === FEATURES TABLE === */
         .table-container {
             overflow-x: auto;
             margin-bottom: 70px;
@@ -245,11 +252,9 @@
             border-collapse: collapse;
             text-align: center;
             font-size: 1.1rem;
-            /* Dihapus min-width agar otomatis mengecil sesuai konten */
-            white-space: nowrap; /* Mencegah teks turun ke bawah agar tabel lebih rapat */
+            white-space: nowrap; 
         }
 
-        /* Padding dikurangi agar tidak terlalu lebar */
         th, td {
             padding: 15px 12px;
             border-bottom: 1px solid var(--sand-beige);
@@ -272,12 +277,15 @@
             margin-top: 3px;
         }
 
-        /* STICKY COLUMN SOLUTION */
         th:first-child, td:first-child {
             position: sticky;
             left: 0;
             z-index: 2;
             box-shadow: 2px 0 5px rgba(0,0,0,0.05); 
+            white-space: normal; 
+            min-width: 130px; 
+            max-width: 160px; 
+            line-height: 1.3;
         }
         
         th:first-child {
@@ -290,6 +298,7 @@
             text-align: left;
             font-weight: 600;
             color: var(--charcoal);
+            font-size: 1.05rem;
         }
 
         .check {
@@ -350,11 +359,17 @@
             margin-bottom: 70px;
         }
         
+        .preview-title {
+            font-size: 2rem;
+            color: var(--charcoal);
+            margin-bottom: 25px;
+        }
+        
         .preview-image {
             max-width: 100%;
-            width: 800px; /* Batas lebar gambar */
+            width: 350px; 
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(64, 58, 50, 0.1);
+            box-shadow: 0 10px 30px rgba(64, 58, 50, 0.15);
             margin-bottom: 25px;
             display: block;
             margin-left: auto;
@@ -370,16 +385,23 @@
 
         .wa-text {
             font-size: 1.2rem;
-            margin-bottom: 15px;
+            margin-bottom: 5px;
+        }
+
+        .wa-label {
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            margin-bottom: 10px;
         }
 
         .wa-link {
             color: var(--cokelat-tua);
             font-family: var(--font-heading);
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             font-weight: 700;
             text-decoration: none;
             transition: color 0.3s;
+            display: block; 
         }
 
         .wa-link:hover {
@@ -389,24 +411,30 @@
         @media (max-width: 768px) {
             .addons-section { padding: 40px 20px; }
             .cover-slogan { font-size: 1.5rem; }
+            .preview-image { width: 90%; }
         }
     </style>
 </head>
 <body>
 
+<!-- AUDIO ELEMENT -->
 <audio id="bgMusic" src="pricelistsoundtrack.mp3" loop></audio>
 
-<button class="music-toggle" id="musicToggleBtn">🔊 Pause Musik</button>
+<!-- TOMBOL KONTROL MUSIK FLOATING (HANYA SIMBOL) -->
+<button class="music-toggle" id="musicToggleBtn" title="Play/Pause Music">🎶</button>
 
+<!-- COVER PAGE -->
 <div id="cover-page">
     <img src="AMORIVESTORIES.png" alt="Amorive Stories Logo" class="cover-logo">
     <div class="cover-slogan">Designed for Every "I Do"</div>
     <button class="btn-primary" id="openBtn">Open Pricelist</button>
 </div>
 
+<!-- MAIN CONTENT -->
 <div id="main-content">
     <div class="container">
         
+        <!-- Pricing Cards -->
         <section class="pricing-grid">
             <div class="card animate-on-scroll delay-1">
                 <h3 class="package-name">The Prologue</h3>
@@ -442,6 +470,7 @@
             </div>
         </section>
 
+        <!-- Features Table -->
         <section class="table-container animate-on-scroll">
             <table>
                 <thead>
@@ -540,6 +569,7 @@
             </table>
         </section>
 
+        <!-- Add-ons -->
         <section class="addons-section animate-on-scroll">
             <h2 class="addons-title">Ekstra Memori (Add-on)</h2>
             <div class="addons-grid">
@@ -615,21 +645,26 @@
             </div>
         </section>
 
+        <!-- Preview Section -->
         <section class="preview-section animate-on-scroll">
+            <h3 class="preview-title brand-name">Contoh Undangan</h3>
             <img src="contoh.jpeg" alt="Contoh Undangan Amorive Stories" class="preview-image">
-            <a href="https://samfiowedding.github.io/Wedding-Invitation/?to=Nama+Tamu" target="_blank" class="btn-primary">Preview Undangan</a>
+            <a href="https://amorive-stories.github.io/SamFioWedding/" target="_blank" class="btn-primary">Preview</a>
         </section>
 
+        <!-- Footer / Hubungi Kami -->
         <footer class="footer-wa animate-on-scroll">
             <p class="wa-text">Punya pertanyaan atau ingin mulai membuat undanganmu?</p>
+            <p class="wa-label">Hubungi via WA:</p>
             <a href="https://wa.me/6289518019954" target="_blank" class="wa-link">
-                📞 Hubungi via WA: +62 895-1801-9954
+                +62 895-1801-9954
             </a>
         </footer>
 
     </div>
 </div>
 
+<!-- JAVASCRIPT -->
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         
@@ -648,19 +683,18 @@
             setTimeout(() => {
                 coverPage.style.display = 'none'; 
                 mainContent.style.display = 'block';
-                musicToggleBtn.style.display = 'block'; // Tampilkan tombol floating musik
+                musicToggleBtn.style.display = 'flex'; 
                 
                 void mainContent.offsetWidth; 
                 mainContent.classList.add('visible');
                 
-                // Mainkan lagu
                 bgMusic.play().then(() => {
                     isMusicPlaying = true;
-                    musicToggleBtn.textContent = "🔊 Pause Musik";
+                    musicToggleBtn.innerHTML = "🎶"; 
                 }).catch(e => {
                     console.log("Audio autoplay dicegah browser: ", e);
                     isMusicPlaying = false;
-                    musicToggleBtn.textContent = "🔇 Play Musik";
+                    musicToggleBtn.innerHTML = "🔇"; 
                 });
                 
                 initScrollAnimations();
@@ -671,16 +705,16 @@
         musicToggleBtn.addEventListener('click', function() {
             if (isMusicPlaying) {
                 bgMusic.pause();
-                musicToggleBtn.textContent = "🔇 Play Musik";
+                musicToggleBtn.innerHTML = "🔇"; 
                 isMusicPlaying = false;
             } else {
                 bgMusic.play();
-                musicToggleBtn.textContent = "🔊 Pause Musik";
+                musicToggleBtn.innerHTML = "🎶"; 
                 isMusicPlaying = true;
             }
         });
 
-        // --- 2. LOGIKA AUDIO PINTAR (PAUSE SAAT PINDAH TAB) ---
+        // --- 2. LOGIKA AUDIO PINTAR ---
         document.addEventListener("visibilitychange", function() {
             if (document.hidden) {
                 if (isMusicPlaying) {
