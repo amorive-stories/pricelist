@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricelist - Amorive Stories</title>
-    <!-- Import Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,7 +34,7 @@
             overflow-x: hidden;
         }
 
-        h1, h2, h3, h4, .brand-name, .package-name, .open-btn {
+        h1, h2, h3, h4, .brand-name, .package-name, .btn-primary {
             font-family: var(--font-heading);
             font-weight: 600;
         }
@@ -63,7 +62,6 @@
             max-width: 250px;
             width: 80%;
             margin-bottom: 15px;
-            /* Pastikan file AMORIVESTORIES.png ada di folder yang sama dengan file HTML ini */
         }
 
         .cover-slogan {
@@ -75,7 +73,7 @@
             padding: 0 20px;
         }
 
-        .open-btn {
+        .btn-primary {
             background-color: var(--cokelat-tua);
             color: #ffffff;
             border: none;
@@ -85,18 +83,43 @@
             cursor: pointer;
             letter-spacing: 1px;
             text-transform: uppercase;
+            text-decoration: none;
             transition: background-color 0.3s ease, transform 0.2s ease;
             box-shadow: 0 5px 15px rgba(176, 147, 110, 0.4);
+            display: inline-block;
         }
 
-        .open-btn:hover {
+        .btn-primary:hover {
             background-color: var(--charcoal);
             transform: scale(1.05);
         }
 
+        /* === FLOATING MUSIC BUTTON === */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--sage);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+            display: none; /* Disembunyikan sampai cover dibuka */
+        }
+        
+        .music-toggle:hover {
+            background-color: var(--charcoal);
+        }
+
         /* === MAIN CONTENT === */
         #main-content {
-            display: none; /* Disembunyikan sampai tombol diklik */
+            display: none; 
             opacity: 0;
             transition: opacity 1s ease;
         }
@@ -109,7 +132,7 @@
         .container {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 50px 20px;
+            padding: 50px 20px 100px 20px; /* Padding bawah dilebihkan untuk tombol musik */
         }
 
         /* === ANIMASI SCROLL === */
@@ -118,12 +141,10 @@
             transform: translateY(40px);
             transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
         }
-        
         .animate-on-scroll.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
-
         .delay-1 { transition-delay: 0.1s; }
         .delay-2 { transition-delay: 0.2s; }
         .delay-3 { transition-delay: 0.3s; }
@@ -176,13 +197,20 @@
         .package-name {
             font-size: 1.6rem;
             color: var(--charcoal);
+            margin-bottom: 5px;
+        }
+        
+        .pkg-tier {
+            display: block;
+            font-size: 1rem;
+            color: var(--sage);
             margin-bottom: 15px;
+            font-weight: 500;
         }
 
         .price-strike {
-            /* Ukuran harga coret diperbesar */
             font-size: 1.45rem; 
-            color: #d88a77; /* Warna dibuat sedikit lebih gelap dari blush agar lebih terbaca */
+            color: #d88a77; 
             text-decoration: line-through;
             margin-bottom: 5px;
             font-weight: 600;
@@ -201,7 +229,7 @@
             color: #555;
         }
 
-        /* === FEATURES TABLE (WITH STICKY COLUMN SOLUTION) === */
+        /* === FEATURES TABLE (COMPACT & STICKY) === */
         .table-container {
             overflow-x: auto;
             margin-bottom: 70px;
@@ -209,7 +237,6 @@
             border-radius: 12px;
             border: 1px solid var(--sand-beige);
             box-shadow: 0 10px 30px rgba(64, 58, 50, 0.05);
-            /* Scroll snap untuk pengalaman geser lebih mulus di HP */
             scroll-snap-type: x mandatory; 
         }
 
@@ -217,12 +244,14 @@
             width: 100%;
             border-collapse: collapse;
             text-align: center;
-            font-size: 1.15rem;
-            min-width: 700px; /* Memaksa tabel agar bisa di-scroll di layar kecil */
+            font-size: 1.1rem;
+            /* Dihapus min-width agar otomatis mengecil sesuai konten */
+            white-space: nowrap; /* Mencegah teks turun ke bawah agar tabel lebih rapat */
         }
 
+        /* Padding dikurangi agar tidak terlalu lebar */
         th, td {
-            padding: 18px 12px;
+            padding: 15px 12px;
             border-bottom: 1px solid var(--sand-beige);
             scroll-snap-align: start;
         }
@@ -234,13 +263,21 @@
             background-color: var(--ivory);
             font-size: 1.1rem;
         }
+        
+        .th-tier {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--sage);
+            font-weight: 500;
+            margin-top: 3px;
+        }
 
-        /* SOLUSI AGAR KOLOM FITUR TIDAK IKUT MENGHILANG SAAT DIGESER */
+        /* STICKY COLUMN SOLUTION */
         th:first-child, td:first-child {
             position: sticky;
             left: 0;
             z-index: 2;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.05); /* Memberi batas bayangan halus */
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05); 
         }
         
         th:first-child {
@@ -249,7 +286,7 @@
         }
 
         td:first-child {
-            background-color: #ffffff; /* Mengikuti warna background tabel */
+            background-color: #ffffff; 
             text-align: left;
             font-weight: 600;
             color: var(--charcoal);
@@ -267,22 +304,23 @@
         .addons-section {
             background-color: var(--charcoal);
             color: var(--ivory);
-            padding: 60px;
+            padding: 50px 40px;
             border-radius: 12px;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 70px;
         }
 
         .addons-title {
             text-align: center;
             font-size: 2.2rem;
             color: var(--gold);
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
         .addons-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 45px;
+            gap: 40px;
         }
 
         .addon-group h4 {
@@ -306,6 +344,48 @@
             font-weight: 500;
         }
 
+        /* === PREVIEW SECTION === */
+        .preview-section {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            width: 800px; /* Batas lebar gambar */
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(64, 58, 50, 0.1);
+            margin-bottom: 25px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* === FOOTER WHATSAPP === */
+        .footer-wa {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--sand-beige);
+        }
+
+        .wa-text {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .wa-link {
+            color: var(--cokelat-tua);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .wa-link:hover {
+            color: var(--sage);
+        }
+
         @media (max-width: 768px) {
             .addons-section { padding: 40px 20px; }
             .cover-slogan { font-size: 1.5rem; }
@@ -314,25 +394,23 @@
 </head>
 <body>
 
-<!-- AUDIO ELEMENT (Disembunyikan) -->
-<!-- Pastikan file pricelistsoundtrack.mp3 ada di folder yang sama -->
 <audio id="bgMusic" src="pricelistsoundtrack.mp3" loop></audio>
 
-<!-- COVER PAGE -->
+<button class="music-toggle" id="musicToggleBtn">🔊 Pause Musik</button>
+
 <div id="cover-page">
     <img src="AMORIVESTORIES.png" alt="Amorive Stories Logo" class="cover-logo">
     <div class="cover-slogan">Designed for Every "I Do"</div>
-    <button class="open-btn" id="openBtn">Open Pricelist</button>
+    <button class="btn-primary" id="openBtn">Open Pricelist</button>
 </div>
 
-<!-- MAIN CONTENT -->
 <div id="main-content">
     <div class="container">
         
-        <!-- Pricing Cards -->
         <section class="pricing-grid">
             <div class="card animate-on-scroll delay-1">
                 <h3 class="package-name">The Prologue</h3>
+                <span class="pkg-tier">(Simple)</span>
                 <div class="price-strike">Rp 150.000</div>
                 <div class="price">Rp 100.000</div>
                 <p class="desc">Bagikan kabar bahagia dengan elegan, ringkas, dan tetap berkesan.</p>
@@ -340,6 +418,7 @@
 
             <div class="card animate-on-scroll delay-2">
                 <h3 class="package-name">The Chapter</h3>
+                <span class="pkg-tier">(Basic)</span>
                 <div class="price-strike">Rp 200.000</div>
                 <div class="price">Rp 149.000</div>
                 <p class="desc">Babak baru yang dilengkapi dengan konfirmasi kehadiran (RSVP) & informasi tanda kasih.</p>
@@ -348,6 +427,7 @@
             <div class="card best-seller animate-on-scroll delay-3">
                 <div class="badge">Best Seller</div>
                 <h3 class="package-name">The Archive</h3>
+                <span class="pkg-tier">(Premium)</span>
                 <div class="price-strike">Rp 375.000</div>
                 <div class="price">Rp 245.000</div>
                 <p class="desc">Pengarsipan kisah terlengkap. Kelola tamu lebih mudah & ceritakan perjalanan cinta kalian.</p>
@@ -355,22 +435,34 @@
 
             <div class="card animate-on-scroll delay-4">
                 <h3 class="package-name">The Legacy</h3>
+                <span class="pkg-tier">(Special)</span>
                 <div class="price-strike">Rp 1.000.000</div>
                 <div class="price">Rp 750.000</div>
                 <p class="desc">Arsip memori paling eksklusif dengan tautan (domain) kustom menggunakan nama pasangan.</p>
             </div>
         </section>
 
-        <!-- Features Table -->
         <section class="table-container animate-on-scroll">
             <table>
                 <thead>
                     <tr>
                         <th>Fitur Amorive</th>
-                        <th>The Prologue</th>
-                        <th>The Chapter</th>
-                        <th>The Archive</th>
-                        <th>The Legacy</th>
+                        <th>
+                            The Prologue
+                            <span class="th-tier">(Simple)</span>
+                        </th>
+                        <th>
+                            The Chapter
+                            <span class="th-tier">(Basic)</span>
+                        </th>
+                        <th>
+                            The Archive
+                            <span class="th-tier">(Premium)</span>
+                        </th>
+                        <th>
+                            The Legacy
+                            <span class="th-tier">(Special)</span>
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -424,7 +516,7 @@
                         <td>6 Rek + 2 Alamat</td>
                     </tr>
                     <tr>
-                        <td>Kisah Cinta & Video</td>
+                        <td>Kisah Cinta & Video Pre-wedding</td>
                         <td class="dash">—</td>
                         <td class="dash">—</td>
                         <td class="check">✔️</td>
@@ -448,7 +540,6 @@
             </table>
         </section>
 
-        <!-- Add-ons -->
         <section class="addons-section animate-on-scroll">
             <h2 class="addons-title">Ekstra Memori (Add-on)</h2>
             <div class="addons-grid">
@@ -524,48 +615,79 @@
             </div>
         </section>
 
+        <section class="preview-section animate-on-scroll">
+            <img src="contoh.jpeg" alt="Contoh Undangan Amorive Stories" class="preview-image">
+            <a href="https://samfiowedding.github.io/Wedding-Invitation/?to=Nama+Tamu" target="_blank" class="btn-primary">Preview Undangan</a>
+        </section>
+
+        <footer class="footer-wa animate-on-scroll">
+            <p class="wa-text">Punya pertanyaan atau ingin mulai membuat undanganmu?</p>
+            <a href="https://wa.me/6289518019954" target="_blank" class="wa-link">
+                📞 Hubungi via WA: +62 895-1801-9954
+            </a>
+        </footer>
+
     </div>
 </div>
 
-<!-- JAVASCRIPT -->
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         
-        // --- 1. LOGIKA COVER & AUDIO ---
+        // --- 1. LOGIKA COVER, AUDIO & TOMBOL MUSIK ---
         const openBtn = document.getElementById('openBtn');
         const coverPage = document.getElementById('cover-page');
         const mainContent = document.getElementById('main-content');
         const bgMusic = document.getElementById('bgMusic');
+        const musicToggleBtn = document.getElementById('musicToggleBtn');
+        
+        let isMusicPlaying = false;
 
         openBtn.addEventListener('click', function() {
-            // Sembunyikan cover
             coverPage.classList.add('hidden');
             
-            // Tunggu transisi cover selesai, baru tampilkan konten dan mainkan lagu
             setTimeout(() => {
-                coverPage.style.display = 'none'; // hapus dari layout
+                coverPage.style.display = 'none'; 
                 mainContent.style.display = 'block';
+                musicToggleBtn.style.display = 'block'; // Tampilkan tombol floating musik
                 
-                // Trigger reflow agar animasi opacity jalan
                 void mainContent.offsetWidth; 
                 mainContent.classList.add('visible');
                 
                 // Mainkan lagu
-                bgMusic.play().catch(e => console.log("Audio autoplay dicegah browser: ", e));
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicToggleBtn.textContent = "🔊 Pause Musik";
+                }).catch(e => {
+                    console.log("Audio autoplay dicegah browser: ", e);
+                    isMusicPlaying = false;
+                    musicToggleBtn.textContent = "🔇 Play Musik";
+                });
                 
-                // Inisialisasi animasi scroll setelah konten muncul
                 initScrollAnimations();
             }, 800);
+        });
+
+        // Toggle Tombol Musik
+        musicToggleBtn.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicToggleBtn.textContent = "🔇 Play Musik";
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicToggleBtn.textContent = "🔊 Pause Musik";
+                isMusicPlaying = true;
+            }
         });
 
         // --- 2. LOGIKA AUDIO PINTAR (PAUSE SAAT PINDAH TAB) ---
         document.addEventListener("visibilitychange", function() {
             if (document.hidden) {
-                // Jika tab tidak aktif, jeda musik
-                bgMusic.pause();
+                if (isMusicPlaying) {
+                    bgMusic.pause();
+                }
             } else {
-                // Jika tab aktif kembali, DAN halaman pricelist sudah dibuka, mainkan lagi
-                if (mainContent.classList.contains('visible')) {
+                if (mainContent.classList.contains('visible') && isMusicPlaying) {
                     bgMusic.play().catch(e => console.log("Audio dicegah: ", e));
                 }
             }
