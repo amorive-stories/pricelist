@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricelist - Amorive Stories</title>
-    <!-- Import Font Syne dan Cormorant Garamond (sebagai pelapis premium Perpetua) -->
+    <!-- Import Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         /* === COLOR PALETTE & FONTS === */
@@ -21,35 +21,95 @@
             --charcoal: #403a32;
             
             --font-heading: 'Syne', sans-serif;
-            /* Perpetua dipanggil pertama, jika tidak ada di device, otomatis pakai Cormorant Garamond */
             --font-body: 'Perpetua', 'Cormorant Garamond', serif; 
         }
 
-        /* === GLOBAL STYLES === */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background-color: var(--ivory);
             color: var(--charcoal);
             font-family: var(--font-body);
             line-height: 1.6;
-            font-size: 19px; /* Sedikit dibesarkan agar font serif lebih terbaca */
+            font-size: 19px; 
+            overflow-x: hidden;
         }
 
-        h1, h2, h3, h4, .brand-name, .package-name {
+        h1, h2, h3, h4, .brand-name, .package-name, .open-btn {
             font-family: var(--font-heading);
             font-weight: 600;
+        }
+
+        /* === COVER PAGE === */
+        #cover-page {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background-color: var(--ivory);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #cover-page.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .cover-logo {
+            max-width: 250px;
+            width: 80%;
+            margin-bottom: 15px;
+            /* Pastikan file AMORIVESTORIES.png ada di folder yang sama dengan file HTML ini */
+        }
+
+        .cover-slogan {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--charcoal);
+            margin-bottom: 40px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .open-btn {
+            background-color: var(--cokelat-tua);
+            color: #ffffff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(176, 147, 110, 0.4);
+        }
+
+        .open-btn:hover {
+            background-color: var(--charcoal);
+            transform: scale(1.05);
+        }
+
+        /* === MAIN CONTENT === */
+        #main-content {
+            display: none; /* Disembunyikan sampai tombol diklik */
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        #main-content.visible {
+            display: block;
+            opacity: 1;
         }
 
         .container {
             max-width: 1100px;
             margin: 0 auto;
             padding: 50px 20px;
-            overflow-x: hidden;
         }
 
         /* === ANIMASI SCROLL === */
@@ -64,37 +124,15 @@
             transform: translateY(0);
         }
 
-        /* Delay khusus untuk baris kartu agar muncul bergantian */
         .delay-1 { transition-delay: 0.1s; }
         .delay-2 { transition-delay: 0.2s; }
         .delay-3 { transition-delay: 0.3s; }
         .delay-4 { transition-delay: 0.4s; }
 
-        /* === HEADER === */
-        header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .brand-name {
-            font-size: 2.8rem;
-            color: var(--cokelat-tua);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 5px;
-        }
-
-        .tagline {
-            font-size: 1.4rem;
-            font-style: italic;
-            color: var(--sage);
-            letter-spacing: 1px;
-        }
-
         /* === PRICING CARDS === */
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 25px;
             margin-bottom: 70px;
         }
@@ -141,37 +179,38 @@
             margin-bottom: 15px;
         }
 
-        .price {
-            font-family: var(--font-heading);
-            font-size: 2.2rem;
-            color: var(--cokelat-tua);
-            font-weight: 700;
+        .price-strike {
+            /* Ukuran harga coret diperbesar */
+            font-size: 1.45rem; 
+            color: #d88a77; /* Warna dibuat sedikit lebih gelap dari blush agar lebih terbaca */
+            text-decoration: line-through;
             margin-bottom: 5px;
+            font-weight: 600;
         }
 
-        .price-strike {
-            font-size: 1.1rem;
-            color: var(--blush);
-            text-decoration: line-through;
+        .price {
+            font-family: var(--font-heading);
+            font-size: 2.3rem;
+            color: var(--cokelat-tua);
+            font-weight: 700;
             margin-bottom: 15px;
-            font-weight: bold;
         }
 
         .desc {
             font-size: 1.15rem;
-            margin-bottom: 25px;
             color: #555;
         }
 
-        /* === FEATURES TABLE === */
+        /* === FEATURES TABLE (WITH STICKY COLUMN SOLUTION) === */
         .table-container {
             overflow-x: auto;
             margin-bottom: 70px;
             background-color: #ffffff;
             border-radius: 12px;
             border: 1px solid var(--sand-beige);
-            padding: 25px;
             box-shadow: 0 10px 30px rgba(64, 58, 50, 0.05);
+            /* Scroll snap untuk pengalaman geser lebih mulus di HP */
+            scroll-snap-type: x mandatory; 
         }
 
         table {
@@ -179,11 +218,13 @@
             border-collapse: collapse;
             text-align: center;
             font-size: 1.15rem;
+            min-width: 700px; /* Memaksa tabel agar bisa di-scroll di layar kecil */
         }
 
         th, td {
             padding: 18px 12px;
             border-bottom: 1px solid var(--sand-beige);
+            scroll-snap-align: start;
         }
 
         th {
@@ -194,7 +235,21 @@
             font-size: 1.1rem;
         }
 
-        td.feature-name {
+        /* SOLUSI AGAR KOLOM FITUR TIDAK IKUT MENGHILANG SAAT DIGESER */
+        th:first-child, td:first-child {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05); /* Memberi batas bayangan halus */
+        }
+        
+        th:first-child {
+            background-color: var(--ivory);
+            z-index: 3;
+        }
+
+        td:first-child {
+            background-color: #ffffff; /* Mengikuti warna background tabel */
             text-align: left;
             font-weight: 600;
             color: var(--charcoal);
@@ -206,9 +261,7 @@
             font-size: 1.2rem;
         }
 
-        .dash {
-            color: var(--blush);
-        }
+        .dash { color: var(--blush); }
 
         /* === ADD-ONS SECTION === */
         .addons-section {
@@ -228,7 +281,7 @@
 
         .addons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 45px;
         }
 
@@ -253,248 +306,291 @@
             font-weight: 500;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
-            .addons-section {
-                padding: 40px 20px;
-            }
-            .brand-name {
-                font-size: 2.2rem;
-            }
+            .addons-section { padding: 40px 20px; }
+            .cover-slogan { font-size: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- Header -->
-    <header class="animate-on-scroll">
-        <div class="brand-name">Amorive Stories</div>
-        <div class="tagline">Love, Archived.</div>
-    </header>
+<!-- AUDIO ELEMENT (Disembunyikan) -->
+<!-- Pastikan file pricelistsoundtrack.mp3 ada di folder yang sama -->
+<audio id="bgMusic" src="pricelistsoundtrack.mp3" loop></audio>
 
-    <!-- Pricing Cards -->
-    <section class="pricing-grid">
-        <div class="card animate-on-scroll delay-1">
-            <h3 class="package-name">The Prologue</h3>
-            <div class="price-strike">Rp 150.000</div>
-            <div class="price">Rp 100.000</div>
-            <p class="desc">Bagikan kabar bahagia dengan elegan, ringkas, dan tetap berkesan.</p>
-        </div>
-
-        <div class="card animate-on-scroll delay-2">
-            <h3 class="package-name">The Chapter</h3>
-            <div class="price-strike">Rp 200.000</div>
-            <div class="price">Rp 149.000</div>
-            <p class="desc">Babak baru yang dilengkapi dengan konfirmasi kehadiran (RSVP) & informasi tanda kasih.</p>
-        </div>
-
-        <div class="card best-seller animate-on-scroll delay-3">
-            <div class="badge">Best Seller</div>
-            <h3 class="package-name">The Archive</h3>
-            <div class="price-strike">Rp 375.000</div>
-            <div class="price">Rp 245.000</div>
-            <p class="desc">Pengarsipan kisah terlengkap. Kelola tamu lebih mudah & ceritakan perjalanan cinta kalian.</p>
-        </div>
-
-        <div class="card animate-on-scroll delay-4">
-            <h3 class="package-name">The Legacy</h3>
-            <div class="price-strike">Rp 1.000.000</div>
-            <div class="price">Rp 750.000</div>
-            <p class="desc">Arsip memori paling eksklusif dengan tautan (domain) kustom menggunakan nama pasangan.</p>
-        </div>
-    </section>
-
-    <!-- Features Table -->
-    <section class="table-container animate-on-scroll">
-        <table>
-            <thead>
-                <tr>
-                    <th>Fitur Amorive</th>
-                    <th>The Prologue</th>
-                    <th>The Chapter</th>
-                    <th>The Archive</th>
-                    <th>The Legacy</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td class="feature-name">Nama Tamu & Profil Pasangan</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                </tr>
-                <tr>
-                    <td class="feature-name">Detail Acara & Hitung Mundur</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                </tr>
-                <tr>
-                    <td class="feature-name">Integrasi Peta & Kalender</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                </tr>
-                <tr>
-                    <td class="feature-name">Ucapan, Doa & Musik</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                </tr>
-                <tr>
-                    <td class="feature-name">Galeri Foto</td>
-                    <td>10 Foto</td>
-                    <td>12 Foto</td>
-                    <td>20 Foto</td>
-                    <td>50 Foto</td>
-                </tr>
-                <tr>
-                    <td class="feature-name">Konfirmasi Kehadiran (RSVP)</td>
-                    <td class="dash">—</td>
-                    <td>Standar</td>
-                    <td>Pro (Sheet)</td>
-                    <td>Pro (Sheet)</td>
-                </tr>
-                <tr>
-                    <td class="feature-name">Tanda Kasih (Gifting)</td>
-                    <td class="dash">—</td>
-                    <td>1 Rekening</td>
-                    <td>4 Rek + 1 Alamat</td>
-                    <td>6 Rek + 2 Alamat</td>
-                </tr>
-                <tr>
-                    <td class="feature-name">Kisah Cinta & Video</td>
-                    <td class="dash">—</td>
-                    <td class="dash">—</td>
-                    <td class="check">✔️</td>
-                    <td class="check">✔️</td>
-                </tr>
-                <tr>
-                    <td class="feature-name">Masa Aktif Arsip</td>
-                    <td>6 Bulan</td>
-                    <td>1 Tahun</td>
-                    <td>1 Tahun</td>
-                    <td>1 Tahun</td>
-                </tr>
-                <tr>
-                    <td class="feature-name">Custom Domain</td>
-                    <td class="dash">—</td>
-                    <td class="dash">—</td>
-                    <td class="dash">—</td>
-                    <td class="check">✔️ (.com)</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-    <!-- Add-ons -->
-    <section class="addons-section animate-on-scroll">
-        <h2 class="addons-title">Ekstra Memori</h2>
-        <div class="addons-grid">
-            
-            <div class="addon-group animate-on-scroll delay-1">
-                <h4>Penambahan Elemen Cerita</h4>
-                <div class="addon-item">
-                    <span>Kisah Cinta (Love Story)</span>
-                    <span class="addon-price">35RB</span>
-                </div>
-                <div class="addon-item">
-                    <span>Video Pre-wedding / Lamaran</span>
-                    <span class="addon-price">35RB</span>
-                </div>
-                <div class="addon-item">
-                    <span>Integrasi Live Streaming</span>
-                    <span class="addon-price">35RB</span>
-                </div>
-                <div class="addon-item">
-                    <span>Upgrade RSVP Pro</span>
-                    <span class="addon-price">35RB</span>
-                </div>
-            </div>
-
-            <div class="addon-group animate-on-scroll delay-2">
-                <h4>Penambahan Detail Acara</h4>
-                <div class="addon-item">
-                    <span>Informasi Dresscode</span>
-                    <span class="addon-price">35RB</span>
-                </div>
-                <div class="addon-item">
-                    <span>Sesi Resepsi (Pemisahan Jam)</span>
-                    <span class="addon-price">50RB</span>
-                </div>
-                <div class="addon-item">
-                    <span>Bagian Turut Mengundang</span>
-                    <span class="addon-price">35RB</span>
-                </div>
-                <div class="addon-item">
-                    <span>Ekstra Tanda Kasih</span>
-                    <span class="addon-price">20RB</span>
-                </div>
-            </div>
-
-            <div class="addon-group animate-on-scroll delay-3">
-                <h4>Visual & Teknis Ekstra</h4>
-                <div class="addon-item">
-                    <span>Ekstra 10 Foto</span>
-                    <span class="addon-price">50RB</span>
-                </div>
-                <div class="addon-item">
-                    <span>Custom Font</span>
-                    <span class="addon-price">50RB/font</span>
-                </div>
-                <div class="addon-item">
-                    <span>Split Link (Tamu VIP)</span>
-                    <span class="addon-price">100RB</span>
-                </div>
-                <div class="addon-item">
-                    <span>One Day Service</span>
-                    <span class="addon-price">50RB</span>
-                </div>
-            </div>
-
-            <div class="addon-group animate-on-scroll delay-4">
-                <h4>Eksklusif Domain (1 Tahun)</h4>
-                <div class="addon-item">
-                    <span>Tautan .my.id</span>
-                    <span class="addon-price">200RB</span>
-                </div>
-                <div class="addon-item">
-                    <span>Tautan .com</span>
-                    <span class="addon-price">500RB</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
+<!-- COVER PAGE -->
+<div id="cover-page">
+    <img src="AMORIVESTORIES.png" alt="Amorive Stories Logo" class="cover-logo">
+    <div class="cover-slogan">Designed for Every "I Do"</div>
+    <button class="open-btn" id="openBtn">Open Pricelist</button>
 </div>
 
-<!-- SCRIPT UNTUK ANIMASI SCROLL -->
+<!-- MAIN CONTENT -->
+<div id="main-content">
+    <div class="container">
+        
+        <!-- Pricing Cards -->
+        <section class="pricing-grid">
+            <div class="card animate-on-scroll delay-1">
+                <h3 class="package-name">The Prologue</h3>
+                <div class="price-strike">Rp 150.000</div>
+                <div class="price">Rp 100.000</div>
+                <p class="desc">Bagikan kabar bahagia dengan elegan, ringkas, dan tetap berkesan.</p>
+            </div>
+
+            <div class="card animate-on-scroll delay-2">
+                <h3 class="package-name">The Chapter</h3>
+                <div class="price-strike">Rp 200.000</div>
+                <div class="price">Rp 149.000</div>
+                <p class="desc">Babak baru yang dilengkapi dengan konfirmasi kehadiran (RSVP) & informasi tanda kasih.</p>
+            </div>
+
+            <div class="card best-seller animate-on-scroll delay-3">
+                <div class="badge">Best Seller</div>
+                <h3 class="package-name">The Archive</h3>
+                <div class="price-strike">Rp 375.000</div>
+                <div class="price">Rp 245.000</div>
+                <p class="desc">Pengarsipan kisah terlengkap. Kelola tamu lebih mudah & ceritakan perjalanan cinta kalian.</p>
+            </div>
+
+            <div class="card animate-on-scroll delay-4">
+                <h3 class="package-name">The Legacy</h3>
+                <div class="price-strike">Rp 1.000.000</div>
+                <div class="price">Rp 750.000</div>
+                <p class="desc">Arsip memori paling eksklusif dengan tautan (domain) kustom menggunakan nama pasangan.</p>
+            </div>
+        </section>
+
+        <!-- Features Table -->
+        <section class="table-container animate-on-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fitur Amorive</th>
+                        <th>The Prologue</th>
+                        <th>The Chapter</th>
+                        <th>The Archive</th>
+                        <th>The Legacy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nama Tamu & Profil</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                    </tr>
+                    <tr>
+                        <td>Detail Acara & Waktu</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                    </tr>
+                    <tr>
+                        <td>Peta & Kalender</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                    </tr>
+                    <tr>
+                        <td>Ucapan, Doa & Musik</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                    </tr>
+                    <tr>
+                        <td>Galeri Foto</td>
+                        <td>10 Foto</td>
+                        <td>12 Foto</td>
+                        <td>20 Foto</td>
+                        <td>50 Foto</td>
+                    </tr>
+                    <tr>
+                        <td>Konfirmasi Kehadiran</td>
+                        <td class="dash">—</td>
+                        <td>Standar</td>
+                        <td>Pro (Sheet)</td>
+                        <td>Pro (Sheet)</td>
+                    </tr>
+                    <tr>
+                        <td>Tanda Kasih (Gifting)</td>
+                        <td class="dash">—</td>
+                        <td>1 Rekening</td>
+                        <td>4 Rek + 1 Alamat</td>
+                        <td>6 Rek + 2 Alamat</td>
+                    </tr>
+                    <tr>
+                        <td>Kisah Cinta & Video</td>
+                        <td class="dash">—</td>
+                        <td class="dash">—</td>
+                        <td class="check">✔️</td>
+                        <td class="check">✔️</td>
+                    </tr>
+                    <tr>
+                        <td>Masa Aktif Arsip</td>
+                        <td>6 Bulan</td>
+                        <td>1 Tahun</td>
+                        <td>1 Tahun</td>
+                        <td>1 Tahun</td>
+                    </tr>
+                    <tr>
+                        <td>Custom Domain</td>
+                        <td class="dash">—</td>
+                        <td class="dash">—</td>
+                        <td class="dash">—</td>
+                        <td class="check">✔️ (.com)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Add-ons -->
+        <section class="addons-section animate-on-scroll">
+            <h2 class="addons-title">Ekstra Memori (Add-on)</h2>
+            <div class="addons-grid">
+                
+                <div class="addon-group animate-on-scroll delay-1">
+                    <h4>Penambahan Elemen Cerita</h4>
+                    <div class="addon-item">
+                        <span>Kisah Cinta (Love Story)</span>
+                        <span class="addon-price">35RB</span>
+                    </div>
+                    <div class="addon-item">
+                        <span>Video Pre-wedding / Lamaran</span>
+                        <span class="addon-price">35RB</span>
+                    </div>
+                    <div class="addon-item">
+                        <span>Integrasi Live Streaming</span>
+                        <span class="addon-price">35RB</span>
+                    </div>
+                </div>
+
+                <div class="addon-group animate-on-scroll delay-2">
+                    <h4>Penambahan Detail Acara</h4>
+                    <div class="addon-item">
+                        <span>Informasi Dresscode</span>
+                        <span class="addon-price">35RB</span>
+                    </div>
+                    <div class="addon-item">
+                        <span>Sesi Resepsi (Pemisahan Jam)</span>
+                        <span class="addon-price">50RB</span>
+                    </div>
+                    <div class="addon-item">
+                        <span>Bagian Turut Mengundang</span>
+                        <span class="addon-price">35RB</span>
+                    </div>
+                    <div class="addon-item">
+                        <span>Ekstra Tanda Kasih</span>
+                        <span class="addon-price">20RB</span>
+                    </div>
+                </div>
+
+                <div class="addon-group animate-on-scroll delay-3">
+                    <h4>Visual & Teknis Ekstra</h4>
+                    <div class="addon-item">
+                        <span>Ekstra 10 Foto</span>
+                        <span class="addon-price">50RB</span>
+                    </div>
+                    <div class="addon-item">
+                        <span>Custom Font</span>
+                        <span class="addon-price">50RB/font</span>
+                    </div>
+                    <div class="addon-item">
+                        <span>Split Link (Tamu VIP)</span>
+                        <span class="addon-price">100RB</span>
+                    </div>
+                    <div class="addon-item">
+                        <span>One Day Service</span>
+                        <span class="addon-price">50RB</span>
+                    </div>
+                </div>
+
+                <div class="addon-group animate-on-scroll delay-4">
+                    <h4>Eksklusif Domain (1 Tahun)</h4>
+                    <div class="addon-item">
+                        <span>Tautan .my.id</span>
+                        <span class="addon-price">200RB</span>
+                    </div>
+                    <div class="addon-item">
+                        <span>Tautan .com</span>
+                        <span class="addon-price">500RB</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    // Unobserve setelah animasi berjalan sekali agar tidak mengulang terus menerus
-                    observer.unobserve(entry.target); 
-                }
-            });
-        }, observerOptions);
         
-        const animatedElements = document.querySelectorAll('.animate-on-scroll');
-        animatedElements.forEach(el => observer.observe(el));
+        // --- 1. LOGIKA COVER & AUDIO ---
+        const openBtn = document.getElementById('openBtn');
+        const coverPage = document.getElementById('cover-page');
+        const mainContent = document.getElementById('main-content');
+        const bgMusic = document.getElementById('bgMusic');
+
+        openBtn.addEventListener('click', function() {
+            // Sembunyikan cover
+            coverPage.classList.add('hidden');
+            
+            // Tunggu transisi cover selesai, baru tampilkan konten dan mainkan lagu
+            setTimeout(() => {
+                coverPage.style.display = 'none'; // hapus dari layout
+                mainContent.style.display = 'block';
+                
+                // Trigger reflow agar animasi opacity jalan
+                void mainContent.offsetWidth; 
+                mainContent.classList.add('visible');
+                
+                // Mainkan lagu
+                bgMusic.play().catch(e => console.log("Audio autoplay dicegah browser: ", e));
+                
+                // Inisialisasi animasi scroll setelah konten muncul
+                initScrollAnimations();
+            }, 800);
+        });
+
+        // --- 2. LOGIKA AUDIO PINTAR (PAUSE SAAT PINDAH TAB) ---
+        document.addEventListener("visibilitychange", function() {
+            if (document.hidden) {
+                // Jika tab tidak aktif, jeda musik
+                bgMusic.pause();
+            } else {
+                // Jika tab aktif kembali, DAN halaman pricelist sudah dibuka, mainkan lagi
+                if (mainContent.classList.contains('visible')) {
+                    bgMusic.play().catch(e => console.log("Audio dicegah: ", e));
+                }
+            }
+        });
+
+        // --- 3. LOGIKA ANIMASI SCROLL ---
+        function initScrollAnimations() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+            
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            animatedElements.forEach(el => observer.observe(el));
+        }
     });
 </script>
 
